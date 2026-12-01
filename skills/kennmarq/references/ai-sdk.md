@@ -28,7 +28,8 @@ const model = wrapImageModel({
 export async function POST(request: Request) {
   const { prompt } = await request.json();
   const { image } = await generateImage({ model, prompt }); // already marked
-  return new Response(image.uint8Array, { headers: { "Content-Type": image.mediaType } });
+  // A copy: ai types uint8Array as Uint8Array<ArrayBufferLike>, which Response and Blob don't take under strict TypeScript.
+  return new Response(new Uint8Array(image.uint8Array), { headers: { "Content-Type": image.mediaType } });
 }
 ```
 
@@ -42,6 +43,7 @@ export async function POST(request: Request) {
 ```ts
 import { experimental_generateVideo, generateSpeech } from "ai";
 import { fal } from "@ai-sdk/fal";
+import { openai } from "@ai-sdk/openai";
 import { kennmarqSpeechModel, kennmarqVideoModel } from "@kennmarq/ai-sdk";
 
 const origin = { provider: "Acme Inc.", appName: "Acme Studio", appVersion: "1.0", markets: ["eu"] };

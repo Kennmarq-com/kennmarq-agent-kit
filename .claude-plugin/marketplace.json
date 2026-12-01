@@ -1,6 +1,6 @@
 {
   "name": "kennmarq",
-  "description": "Kennmarq.com's plugin for coding agents: mark AI-generated images, video and audio for AI-labelling laws.",
+  "description": "Kennmarq.com's plugin for coding agents: mark AI-generated images, video, audio, 3D models and text for AI-labelling laws.",
   "owner": {
     "name": "Neuramare",
     "email": "support@kennmarq.com",
@@ -10,7 +10,8 @@
     {
       "name": "kennmarq",
       "source": "./",
-      "description": "Adds Kennmarq.com marking (an invisible watermark and signed C2PA Content Credentials) where an app generates AI images, video or audio, with each market's rules from Kennmarq.com's MCP server.",
+      "version": "0.2.1",
+      "description": "Adds Kennmarq.com marking (an invisible watermark and signed C2PA Content Credentials) where an app generates AI images, video, audio, 3D models or text, with each market's rules from Kennmarq.com's MCP server.",
       "category": "development",
       "homepage": "https://kennmarq.com/docs/guides/ai-coding-agents"
     }

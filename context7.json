@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Kennmarq.com agent kit",
-  "description": "How to mark AI-generated images, video and audio with Kennmarq.com from an app's code: the Vercel AI SDK middleware, the JavaScript and Python SDKs, ComfyUI nodes and the HTTP API, with what each market's AI-labelling laws ask of a call.",
+  "description": "How to mark AI-generated images, video, audio, 3D models and text with Kennmarq.com from an app's code: the Vercel AI SDK middleware, the JavaScript and Python SDKs, ComfyUI nodes and the HTTP API, with what each market's AI-labelling laws ask of a call.",
   "folders": [
     "skills"
   ],

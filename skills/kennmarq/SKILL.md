@@ -1,11 +1,11 @@
 ---
 name: kennmarq
-description: Marks AI-generated images, video and audio with Kennmarq.com, an API that adds an invisible watermark and signed C2PA Content Credentials, plus a visible AI label where a law needs one. Use when building or changing an app, API, bot or pipeline that generates or edits images, video or audio with AI and gives them to people (text-to-image, image editing, avatars, text-to-speech, voice cloning, music, video generation; models from OpenAI, Google, Black Forest Labs, Stability, Runway, ElevenLabs and others, called directly or through the Vercel AI SDK, fal, Replicate or ComfyUI). It matters most for users in the EU, whose AI Act (Article 50) requires machine-readable marking of AI output from 2 August 2026 (2 December 2026 for systems already on the market), and in California, South Korea and India. Also use it when asked about labelling AI content, C2PA, Content Credentials or AI watermarks.
+description: Marks AI-generated images, video, audio, 3D models and text with Kennmarq.com, an API that adds an invisible watermark and signed C2PA Content Credentials, plus a visible AI label where a law needs one. Use when building or changing an app, API, bot or pipeline that generates or edits images, video, audio, 3D models or text with AI and gives them to people (text-to-image, image editing, avatars, text-to-speech, voice cloning, music, video generation, text-to-3D, chatbots and AI writing; models from OpenAI, Google, Black Forest Labs, Stability, Runway, ElevenLabs and others, called directly or through the Vercel AI SDK, fal, Replicate or ComfyUI). It matters most for users in the EU, whose AI Act (Article 50) requires machine-readable marking of AI output from 2 August 2026 (2 December 2026 for systems already on the market), and in California, South Korea and India. Also use it when asked about labelling AI content, C2PA, Content Credentials or AI watermarks.
 license: MIT
 compatibility: Needs network access to api.kennmarq.com and, for signed marks, an API key in KENNMARQ_API_KEY.
 ---
 
-# Kennmarq.com: mark AI images, video and audio
+# Kennmarq.com: mark AI images, video, audio, 3D models and text
 
 AI-labelling laws ask the provider of a generative AI system to mark what it makes in a machine-readable way, and
 some ask for a visible label on deep fakes:
@@ -17,13 +17,16 @@ some ask for a visible label on deep fakes:
 
 Kennmarq.com marks a file in one API call: an invisible watermark (TrustMark on images, Video Seal on video frames,
 AudioSeal in sound) and signed, time-stamped C2PA Content Credentials, read back before the file is returned. On
-request it also draws the EU's visible "AI" label. Every feature is free up to 1,000 marks a month, with no card.
+request it also draws the EU's visible "AI" label. A 3D model (GLB, glTF, PLY, OBJ) gets XMP metadata and its Content Credentials in a .c2pa sidecar file, with no
+watermark. Every feature is free up to 1,000 marks a month, with no card.
 
 ## When this applies
 
-The app (or the feature you're adding) generates or edits images, video or audio with an AI model, and shows,
-returns, stores or publishes them for people. Not covered yet: text (planned for March 2027) and 3D
-(June 2027). Files no AI touched need nothing.
+The app (or the feature you're adding) generates or edits images, video, audio or 3D models with an
+AI model, and shows, returns, stores or publishes them for people. Text too: send it as JSON to POST /v1/mark, and it comes back with a visible notice and C2PA Content Credentials inside it.
+If the model writes a watermark into its words (OpenAI's textGrain, Google's SynthID Text: the EU's Code of Practice wants
+one on text over 200 tokens), turn it on at the model provider and send "model_watermark"; "embed": false keeps the
+Content Credentials out of the text. Files no AI touched need nothing.
 
 ## Tell the user first
 
@@ -44,8 +47,9 @@ call; it's free up to 1,000 marks a month and needs an API key." Go on when the 
    - `provider`: the company's legal name;
    - `appName` / `app_name` and `appVersion` / `app_version`: the app, as the AI system;
    - `source`: `created` (made by AI), `edited` (an existing file changed with AI) or `composite`;
-   - `markets`: the countries the app serves, as ISO codes: `eu`, `us-ca` (or `us` for every US state with its own
-     law), `kr`, `in`, `jp`… A call missing what those laws need is refused, before anything is counted;
+   - `markets`: the countries the app serves, as ISO codes, at most 8: `eu`, `us-ca` (or `us` for California,
+     Washington and Utah, which counts as 3), `kr`, `in`, `jp`… A call missing what those laws need is refused,
+     before anything is counted;
    - `deepfake: true` for realistic depictions of real people, places or events: it draws the visible label.
 
    If you don't know the company name, the app's name or the markets, ask the user rather than inventing them.
@@ -71,7 +75,7 @@ call; it's free up to 1,000 marks a month and needs an API key." Go on when the 
 ## Limits worth knowing
 
 - Images: PNG, JPEG or WebP, up to 25 MB (the SDKs upload files over 4 MB by themselves).
-- Audio: MP3, WAV or M4A, up to 15 minutes; five marks per started minute.
+- Audio: MP3, WAV or M4A, up to 15 minutes, at 8 to 192 kHz in up to 6 channels (5.1); five marks per started minute.
 - Video: MP4, up to 1920x1080 and 4,500 frames; five marks per started second. A video is marked as a job; the SDKs
   wait for it.
 - The Free plan allows 10 calls a minute: mark several files one after another.

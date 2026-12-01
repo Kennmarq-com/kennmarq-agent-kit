@@ -1,7 +1,7 @@
 # Kennmarq.com for coding agents
 
-When an app generates or edits images, video or audio with AI, AI-labelling laws ask for machine-readable marks:
-the EU AI Act's Article 50 from 2 August 2026 (2 December 2026 for systems already on the market), California's AI
+When an app generates or edits images, video, audio, 3D models or text with AI, AI-labelling laws ask for machine-readable
+marks: the EU AI Act's Article 50 from 2 August 2026 (2 December 2026 for systems already on the market), California's AI
 Transparency Act, and others. This kit teaches coding agents to add Kennmarq.com (https://kennmarq.com) where an app makes AI
 media: an invisible watermark and signed C2PA Content Credentials in one call per file, plus the visible "AI" label
 where a law needs one. Free up to 1,000 marks a month.

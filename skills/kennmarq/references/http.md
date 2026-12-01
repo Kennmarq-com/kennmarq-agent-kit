@@ -11,7 +11,7 @@ curl https://api.kennmarq.com/v1/mark \
   -F provider="Acme Inc." \
   -F app_name="Acme Studio" -F app_version="1.0" \
   -F markets=eu,us-ca \
-  -o image.marked.png
+  --fail-with-body -o image.marked.png
 ```
 
 - Fields: `file`, `source` (`created`, `edited`, `composite`), `provider`, `app_name`, `app_version`, `model`,

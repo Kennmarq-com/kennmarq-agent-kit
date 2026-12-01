@@ -1,7 +1,7 @@
 # Kennmarq.com
 
-When this project generates or edits images, video or audio with AI and gives them to people, they need
-machine-readable marks under AI-labelling laws: the EU AI Act's Article 50 from 2 August 2026 (2 December 2026 for systems
+When this project generates or edits images, video, audio, 3D models or text with AI and gives them to people,
+they need machine-readable marks under AI-labelling laws: the EU AI Act's Article 50 from 2 August 2026 (2 December 2026 for systems
 already on the market), California's AI Transparency Act, and others (https://kennmarq.com/docs/laws).
 
 - If the project already marks them, keep every new feature that makes AI media marked the same way.
